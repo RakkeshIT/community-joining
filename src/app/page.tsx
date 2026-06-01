@@ -4,13 +4,53 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import VairaaLogo from "./assets/VairaaLogo.png";
+import { useRouter } from "next/navigation";
 
 const FEATURES = [
-  { icon: "⚡", title: "Lightning Builds", desc: "Ship production-ready code with peer reviews and real-world projects." },
-  { icon: "🧠", title: "Deep Learning", desc: "Master DSA, system design, and modern full-stack with structured paths." },
-  { icon: "🤝", title: "Elite Network", desc: "Connect with 500+ coders, mentors, and hiring partners across Tamil Nadu." },
-  { icon: "🏆", title: "Hackathons", desc: "Weekly coding battles, monthly hackathons, and prize pools to win." },
+  {
+    icon: "🎓",
+    tag: "SKILL BUILDING",
+    title: "Learn New Skills",
+    desc: "Structured learning paths for beginners to advanced. Web dev, DSA, cloud, and more — learn at your own pace with project-based curriculum designed for students.",
+    highlights: ["Beginner friendly", "Project based", "Self-paced"],
+  },
+  {
+    icon: "🤖",
+    tag: "STAY AHEAD",
+    title: "AI Tools 2026",
+    desc: "Master the latest AI tools that top companies actually use. ChatGPT, Cursor, Copilot, Midjourney and more — we teach you how to 10x your productivity as a developer.",
+    highlights: ["ChatGPT & Copilot", "AI-powered dev", "Prompt engineering"],
+  },
+  {
+    icon: "💼",
+    tag: "CAREER GROWTH",
+    title: "Placement Support",
+    desc: "From resume building to cracking interviews — we guide you through every step. Learn how to find jobs, apply smart, negotiate offers, and land your first tech role.",
+    highlights: ["Resume reviews", "Mock interviews", "Job search strategy"],
+  },
+  {
+    icon: "🧑‍🏫",
+    tag: "1-ON-1 GUIDANCE",
+    title: "Personal Mentorship",
+    desc: "Get paired with an experienced mentor from the industry. Ask anything, get real feedback, and have someone in your corner throughout your learning journey.",
+    highlights: ["Industry mentors", "Weekly 1-on-1s", "Career roadmaps"],
+  },
+  {
+    icon: "🔥",
+    tag: "TRENDING TECH",
+    title: "Latest Technologies",
+    desc: "We track what is hot in 2026 and build curriculum around it. Next.js, DevOps, LLMs, system design — always learning what the market demands right now.",
+    highlights: ["Updated monthly", "Industry-aligned", "Real projects"],
+  },
+  {
+    icon: "🤝",
+    tag: "COMMUNITY",
+    title: "Peer Network",
+    desc: "Learn alongside 500+ students and developers across Tamil Nadu. Collaborate on projects, share resources, crack hackathons, and grow together as a community.",
+    highlights: ["Group projects", "Study circles", "Hackathon teams"],
+  },
 ];
+ 
 
 const TECH_TAGS = [
   "React", "Next.js", "TypeScript", "Node.js", "Python", "DSA",
@@ -18,10 +58,10 @@ const TECH_TAGS = [
 ];
 
 const STATS = [
-  { label: "Members", value: "500+" },
-  { label: "Projects", value: "120+" },
-  { label: "Hackathons", value: "24" },
-  { label: "Hired", value: "80+" },
+  { label: "Members", value: "200+" },
+  { label: "Projects", value: "10+" },
+  { label: "Webinars", value: "20+" },
+  { label: "Students Trained", value: "300+" },
 ];
 
 // Pre-computed outside render to avoid Math.random impurity error
@@ -68,7 +108,7 @@ export default function Home() {
   const { scrollYProgress } = useScroll({ target: heroRef });
   const heroOpacity = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
   const heroY = useTransform(scrollYProgress, [0, 0.6], [0, -80]);
-
+  const router = useRouter();
   return (
     <main className="bg-[#08060A] text-[#F5F0E8] font-mono overflow-x-hidden min-h-screen">
 
@@ -86,7 +126,7 @@ export default function Home() {
         <motion.button
           whileHover={{ scale: 1.05, backgroundColor: "#E8B84B", color: "#08060A" }}
           whileTap={{ scale: 0.97 }}
-          onClick={() => setJoined(true)}
+          onClick={() => router.push('/register')}
           className="px-5 py-1.5 bg-transparent border border-[#C9922A] text-[#E8B84B] rounded text-sm tracking-widest cursor-pointer font-mono transition-colors"
         >
           JOIN →
@@ -200,7 +240,7 @@ export default function Home() {
             <motion.button
               whileHover={{ scale: 1.05, boxShadow: "0 0 30px #C9922A55" }}
               whileTap={{ scale: 0.97 }}
-              onClick={() => setJoined(true)}
+              onClick={() => router.push('/register')}
               className="px-10 py-3.5 font-bold text-[#08060A] rounded cursor-pointer tracking-widest text-sm font-mono"
               style={{ background: "linear-gradient(135deg, #C9922A, #E8B84B)" }}
             >
@@ -266,36 +306,76 @@ export default function Home() {
       </motion.section>
 
       {/* FEATURES */}
-      <section id="community" className="py-24 px-8 max-w-[1100px] mx-auto">
+        <section id="community" className="py-24 px-8 max-w-[1200px] mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <div className="text-xs text-[#E8B84B] tracking-[0.2em] mb-4">WHY VAIRAA</div>
+          <div className="text-xs text-[#E8B84B] tracking-[0.2em] mb-4">WHAT WE DO</div>
           <h2
-            className="text-[clamp(1.8rem,4vw,3rem)] font-bold text-[#F5F0E8] m-0"
+            className="text-[clamp(1.8rem,4vw,3rem)] font-bold text-[#F5F0E8] m-0 mb-4"
             style={{ fontFamily: "'DM Serif Display', Georgia, serif" }}
           >
-            Built different. For the builders.
+            Everything a student needs to win.
           </h2>
+          <p className="text-[#706050] text-base max-w-xl mx-auto leading-relaxed">
+            From learning your first framework to landing your dream job — Vairaa has you covered at every step.
+          </p>
         </motion.div>
-
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-6">
+ 
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(320px,1fr))] gap-5">
           {FEATURES.map((f, i) => (
             <motion.div
               key={f.title}
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: i * 0.12, duration: 0.5 }}
-              whileHover={{ y: -6, borderColor: "#C9922A66" }}
-              className="p-8 border border-[#C9922A22] rounded-lg bg-[rgba(201,146,42,0.03)] cursor-default transition-colors"
+              transition={{ delay: i * 0.1, duration: 0.5 }}
+              whileHover={{ y: -5 }}
+              className="group relative p-7 border border-[#C9922A18] rounded-xl bg-[rgba(201,146,42,0.02)] cursor-default overflow-hidden"
             >
-              <div className="text-3xl mb-4">{f.icon}</div>
-              <h3 className="text-sm font-bold mb-3 text-[#E8B84B] tracking-wide">{f.title}</h3>
-              <p className="text-sm text-[#706050] leading-relaxed m-0">{f.desc}</p>
+              {/* Hover glow */}
+              <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl"
+                style={{ background: "radial-gradient(ellipse at top left, rgba(201,146,42,0.07) 0%, transparent 70%)" }}
+              />
+              {/* Top accent line */}
+              <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#C9922A44] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+ 
+              <div className="relative z-10">
+                {/* Tag + Icon row */}
+                <div className="flex items-center justify-between mb-5">
+                  <span className="text-[10px] tracking-[0.2em] text-[#C9922A88] font-bold border border-[#C9922A22] px-2.5 py-1 rounded-sm">
+                    {f.tag}
+                  </span>
+                  <span className="text-3xl">{f.icon}</span>
+                </div>
+ 
+                {/* Title */}
+                <h3
+                  className="text-lg font-bold mb-3 text-[#F5F0E8] tracking-tight"
+                  style={{ fontFamily: "'DM Serif Display', Georgia, serif" }}
+                >
+                  {f.title}
+                </h3>
+ 
+                {/* Desc */}
+                <p className="text-sm text-[#706050] leading-relaxed mb-5">{f.desc}</p>
+ 
+                {/* Highlights */}
+                <div className="flex flex-wrap gap-2">
+                  {f.highlights.map((h) => (
+                    <span
+                      key={h}
+                      className="text-[11px] px-3 py-1 rounded-full text-[#C9922A] tracking-wide"
+                      style={{ background: "rgba(201,146,42,0.08)", border: "1px solid rgba(201,146,42,0.15)" }}
+                    >
+                      ✦ {h}
+                    </span>
+                  ))}
+                </div>
+              </div>
             </motion.div>
           ))}
         </div>
@@ -344,7 +424,7 @@ export default function Home() {
             Enna wait panra?
           </h2>
           <p className="text-[#706050] mb-10 text-base">
-            Join 500+ Tamil Nadu developers who are already building the future.
+            Join 200+ Tamil Nadu developers who are already building the future.
           </p>
           <motion.button
             whileHover={{ scale: 1.05, boxShadow: "0 0 40px #C9922A66" }}
@@ -415,7 +495,7 @@ export default function Home() {
               <motion.button
                 whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.97 }}
-                onClick={() => setJoined(false)}
+                onClick={() => router.push('/register')}
                 className="px-8 py-2.5 font-bold text-[#08060A] rounded cursor-pointer tracking-widest text-sm font-mono"
                 style={{ background: "linear-gradient(135deg, #C9922A, #E8B84B)" }}
               >
