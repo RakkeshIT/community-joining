@@ -2,6 +2,10 @@ import { NextRequest, NextResponse } from "next/server";
 import mongoose from "mongoose";
 import connectDB from "../../utils/db";
 import Registration from "@/app/models/register";
+import { Resend } from "resend";
+
+const resend = new Resend(process.env.RESEND_API_KEY);
+
 
 // ─── POST /api/register  ───────────────────────────────────────────────────────
 
@@ -84,6 +88,16 @@ export async function POST(req: NextRequest) {
       howHeard,
       whyJoin:   whyJoin  || "",
       status: "pending",
+    });
+
+    await resend.emails.send({
+      from: "vairaacoders@gmail.com",
+      to: body.email,
+      subject: "Welcome to Vairaa",
+      html: `
+        <h1>Welcome ${body.fullName}</h1>
+        <p>Your registration has been received.</p>
+      `,
     });
 
     return NextResponse.json(
